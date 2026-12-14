@@ -1,0 +1,27 @@
+{
+  "name": "graftpulse-microservices",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Build with GraftCode PS21 (Track 2): Multi-service e-commerce & order intelligence platform using FE-BE and BE-BE Grafts without manual REST/GraphQL APIs.",
+  "workspaces": [
+    "packages/*",
+    "services/*",
+    "frontend"
+  ],
+  "scripts": {
+    "dev": "npm --workspace=frontend run dev",
+    "build": "npm --workspace=frontend run build",
+    "test": "node --test tests/*.test.mjs",
+    "verify:bebe": "node scripts/verify-bebe.mjs",
+    "start:gateways": "powershell -ExecutionPolicy Bypass -File scripts/start-gateways.ps1"
+  },
+  "keywords": [
+    "graftcode",
+    "microservices",
+    "ps21",
+    "BuildWithGraftCode",
+    "fe-be",
+    "be-be"
+  ],
+  "license": "MIT"
+}

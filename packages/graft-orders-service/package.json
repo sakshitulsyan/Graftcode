@@ -1,0 +1,8 @@
+{
+  "name": "@graft/orders-service",
+  "version": "1.0.0",
+  "description": "Strongly-typed Graft client for OrdersService & AnalyticsService (local inmemory shim; replaceable via grft.dev registry).",
+  "main": "index.js",
+  "types": "index.d.ts",
+  "license": "MIT"
+}

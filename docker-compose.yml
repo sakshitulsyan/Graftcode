@@ -1,0 +1,50 @@
+services:
+  auth-service:
+    build:
+      context: ./services/auth-service
+    environment:
+      - GC_PROJECT_KEY=${GC_PROJECT_KEY:-}
+    ports:
+      - "8080:80"
+      - "8081:81"
+
+  catalog-service:
+    build:
+      context: ./services/catalog-service
+    environment:
+      - GC_PROJECT_KEY=${GC_PROJECT_KEY:-}
+    ports:
+      - "8082:80"
+      - "8083:81"
+
+  orders-service:
+    build:
+      context: .
+      dockerfile: ./services/orders-service/Dockerfile
+    environment:
+      - GC_PROJECT_KEY=${GC_PROJECT_KEY:-}
+      - GRAFT_MODE=gateway
+      - AUTH_GATEWAY_WS=ws://auth-service:80/ws
+      - CATALOG_GATEWAY_WS=ws://catalog-service:80/ws
+    depends_on:
+      - auth-service
+      - catalog-service
+    ports:
+      - "8084:80"
+      - "8085:81"
+
+  frontend:
+    image: node:24
+    working_dir: /workspace
+    volumes:
+      - .:/workspace
+    environment:
+      - VITE_GRAFT_MODE=gateway
+      - VITE_AUTH_GATEWAY_WS=ws://localhost:8080/ws
+      - VITE_CATALOG_GATEWAY_WS=ws://localhost:8082/ws
+      - VITE_ORDERS_GATEWAY_WS=ws://localhost:8084/ws
+    command: sh -c "npm install && npm --workspace=frontend run dev -- --host 0.0.0.0"
+    ports:
+      - "5173:5173"
+    depends_on:
+      - orders-service

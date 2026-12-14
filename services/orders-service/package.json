@@ -1,0 +1,14 @@
+{
+  "name": "orders-service",
+  "version": "1.0.0",
+  "description": "GraftPulse Orders & Analytics Microservice — consumes AuthService and CatalogService BE-BE via Grafts.",
+  "main": "index.js",
+  "scripts": {
+    "start": "gg ./package.json --port 8084 --httpPort 8085"
+  },
+  "dependencies": {
+    "@graft/auth-service": "*",
+    "@graft/catalog-service": "*"
+  },
+  "license": "MIT"
+}

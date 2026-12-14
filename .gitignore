@@ -1,0 +1,22 @@
+# Environment & secrets (NEVER commit .env)
+.env
+.env.local
+.env.*.local
+
+# Dependencies & build outputs
+node_modules/
+dist/
+build/
+.vite/
+*.tsbuildinfo
+
+# Runtime state & logs
+*.log
+*.runtime.json
+services/*/data/*.runtime.json
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

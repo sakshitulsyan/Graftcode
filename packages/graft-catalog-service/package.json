@@ -1,0 +1,8 @@
+{
+  "name": "@graft/catalog-service",
+  "version": "1.0.0",
+  "description": "Strongly-typed Graft client for CatalogService (local inmemory shim; replaceable via grft.dev registry).",
+  "main": "index.js",
+  "types": "index.d.ts",
+  "license": "MIT"
+}

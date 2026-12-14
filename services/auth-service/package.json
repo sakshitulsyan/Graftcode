@@ -1,0 +1,10 @@
+{
+  "name": "auth-service",
+  "version": "1.0.0",
+  "description": "GraftPulse Identity & Session Microservice exposed via Graftcode Gateway (no REST/HTTP routes).",
+  "main": "index.js",
+  "scripts": {
+    "start": "gg ./package.json --port 8080 --httpPort 8081"
+  },
+  "license": "MIT"
+}

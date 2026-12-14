@@ -1,0 +1,10 @@
+{
+  "name": "catalog-service",
+  "version": "1.0.0",
+  "description": "GraftPulse Product Catalog & Atomic Inventory Microservice exposed via Graftcode Gateway.",
+  "main": "index.js",
+  "scripts": {
+    "start": "gg ./package.json --port 8082 --httpPort 8083"
+  },
+  "license": "MIT"
+}
